@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>���������� ������� XVIII ���� | ����� ��� 8 ������</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f5f2e9;
+            color: #333;
+            line-height: 1.6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill-opacity="0.03" fill="#000000" x="0" y="0" width="100" height="100"/></svg>');
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: #8b0000;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #d4af37;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 20px -20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .content-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid #e0d9c2;
+        }
+        
+        h2 {
+            color: #8b0000;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .test-container {
+            margin: 15px 0;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f7f1;
+            border-left: 4px solid #8b0000;
+            border-radius: 4px;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .options label {
+            display: block;
+            padding: 8px 5px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .options label:hover {
+            background: #eee2c5;
+        }
+        
+        .source-text {
+            font-style: italic;
+            background: #f8f8f8;
+            padding: 15px;
+            border-left: 3px solid #d4af37;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        
+        .source-reference {
+            text-align: right;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .image-task {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .historical-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: #f0e6d2;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b0000;
+            font-style: italic;
+        }
+        
+        .btn {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #a52a2a;
+        }
+        
+        .btn-secondary {
+            background: #5a6268;
+        }
+        
+        .btn-secondary:hover {
+            background: #6c757d;
+        }
+        
+        .results {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f7f1;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #8b0000;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0d9c2;
+        }
+        
+        .deployment-section {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4b8df0;
+        }
+        
+        .deployment-steps {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .deployment-steps li {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>���������� ������� XVIII ����</h1>
+            <p class="subtitle">������������� ����� � ��������� ��� 8 ������</p>
+        </header>
+
+        <div class="main-content">
+            <div class="content-section">
+                <h2>���� � ������� ������</h2>
+                
+                <div class="test-container">
+                    <div class="question">
+                        <p class="question-text">1. ����� ������� ��������� 14 ���� 1789 ���� � ������?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="a"> �) ����� �������� XVI</label>
+                            <label><input type="radio" name="q1" value="b"> �) ������ ��������</label>
+                            <label><input type="radio" name="q1" value="c"> �) ���������� ���������� ���� ��������</label>
+                            <label><input type="radio" name="q1" value="d"> �) ������ ������ ����������� ������</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">2. ��� ��� ������� ������� ���������� ������������� ���?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="a"> �) ������ ���������</label>
+                            <label><input type="radio" name="q2" value="b"> �) ��������� ��������</label>
+                            <label><input type="radio" name="q2" value="c"> �) ����� ����������</label>
+                            <label><input type="radio" name="q2" value="d"> �) ���� �����</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">3. ����� ������ ���� �������� ����������� �������������� � ���������� �����?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="a"> �) �������</label>
+                            <label><input type="radio" name="q3" value="b"> �) ������</label>
+                            <label><input type="radio" name="q3" value="c"> �) �������</label>
+                            <label><input type="radio" name="q3" value="d"> �) �������</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn" onclick="checkAnswers()">��������� ������</button>
+                    <button class="btn btn-secondary" onclick="resetTest()">�������� ������</button>
+                </div>
+                
+                <div class="results" id="results">
+                    <h2>���������� �����</h2>
+                    <p class="score" id="score"></p>
+                    <p id="feedback"></p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>������������ ���������</h2>
+                
+                <div class="source-text">
+                    "������� ��������� ���������, �� ������� �� � ������. ���� ������� ���� ����������� ������, � ��� �������� ����� � ������� �������, ��� ���."
+                    <div class="source-reference">���-��� �����, "������������ �������", 1762 �.</div>
+                </div>
+                
+                <div class="source-text">
+                    "�� ������� �� ��� ������������� ������, ��� ��� ���� ������� ������� � �������� �� ������� ������������� �������������� �������, � ����� ������� ��������� �����, ������� � ���������� � �������."
+                    <div class="source-reference">���������� ������������� ���, 4 ���� 1776 �.</div>
+                </div>
+                
+                <div class="source-text">
+                    "����������� - ��� �!"
+                    <div class="source-reference">������������� �������� XIV, ���� ������ ������������� ������ ������</div>
+                </div>
+                
+                <h2 style="margin-top: 30px;">������� �� �������������� ����������</h2>
+                
+                <div class="image-task">
+                    <div class="historical-image">[����� ����� �����������: ����� ��������]</div>
+                    <p><strong>�������:</strong> ��������������� ����������� � ���������, ������ ������ �������� ����� �������� ������� ����������� ���������.</p>
+                    <textarea rows="4" style="width: 100%; margin-top: 10px; padding: 10px;" placeholder="������� ��� ����� �����..."></textarea>
+                </div>
+                
+                <div class="image-task">
+                    <div class="historical-image">[����� ����� �����������: ������� ��������]</div>
+                    <p><strong>�������:</strong> ����������, ��� ��������� �� ��������, � ������� ��� ����� � ��������� �����������.</p>
+                    <textarea rows="4" style="width: 100%; margin-top: 10px; padding: 10px;" placeholder="������� ��� ����� �����..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="deployment-section">
+            <h2>��� ��������� ���� ���� � ��������?</h2>
+            <p>��� ������� ���� ��� ���������� ������ ����� � ���������:</p>
+            <ol class="deployment-steps">
+                <li><strong>��������� ��� ��������</strong> - ������� ������ ���� "��������� HTML-����"</li>
+                <li><strong>�������� ������� �� GitHub</strong> - ������� �� <a href="https://github.com/" target="_blank">github.com</a> � �����������������</li>
+                <li><strong>�������� ����� �����������</strong> - �������� ���, ��������, "history-tests"</li>
+                <li><strong>��������� HTML-����</strong> � ��������� �����������</li>
+                <li><strong>����������� GitHub Pages</strong> - � ���������� ����������� ������� ������ "Pages" � �������� ����� "main"</li>
+                <li><strong>��� ���� ����� ��������</strong> �� ������: ���-�����.github.io/��������-�����������</li>
+            </ol>
+            <div class="button-group">
+                <button class="btn" onclick="saveHtmlFile()">��������� HTML-����</button>
+                <button class="btn btn-secondary" onclick="window.open('https://github.com/', '_blank')">������� �� GitHub</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>� 2023 ����� �� ������� ��� 8 ������ | ���������� ������� XVIII ����</p>
+            <p>��������������� ������ ��� ����������</p>
+        </footer>
+    </div>
+
+    <script>
+        // ���������� ������ �� �������
+        const correctAnswers = {
+            q1: "b",
+            q2: "c", 
+            q3: "d"
+        };
+        
+        // ������� ��� �������� �������
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            
+            // ��������� ������ ������
+            for (const question in correctAnswers) {
+                const selectedOption = document.querySelector(`input[name=${question}]:checked`);
+                
+                if (selectedOption && selectedOption.value === correctAnswers[question]) {
+                    score++;
+                }
+            }
+            
+            // ���������� ����������
+            const resultsElement = document.getElementById('results');
+            const scoreElement = document.getElementById('score');
+            const feedbackElement = document.getElementById('feedback');
+            
+            scoreElement.textContent = `���������� �������: ${score} �� ${totalQuestions}`;
+            
+            // ��������� �������� ����� � ����������� �� ����������
+            if (score === totalQuestions) {
+                feedbackElement.textContent = "�������! �� ��������� ������ ������� XVIII ����!";
+            } else if (score >= totalQuestions / 2) {
+                feedbackElement.textContent = "������, �� ���� ��� ��� ����������. ��������� ��������� ��� ���!";
+            } else {
+                feedbackElement.textContent = "��� ����� ��������� ����. �������� �������� �� ������������ ��������� � �������������� ���������.";
+            }
+            
+            resultsElement.style.display = 'block';
+            
+            // ������������ � �����������
+            resultsElement.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // ������� ��� ������ �����
+        function resetTest() {
+            // ���������� ��� �����������
+            const allRadios = document.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // �������� ����������
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        // ������� ��� ���������� HTML-�����
+        function saveHtmlFile() {
+            const htmlContent = `<!DOCTYPE html>${document.documentElement.outerHTML}`;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'history-tests.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
+
